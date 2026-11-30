@@ -12,6 +12,7 @@ local options = {
    wsl_domains = {},
 }
 
+-- change into your personalized wsl env, correspond to shortcut wsl spawnTab with domain name
 if platform.is_win then
    options.wsl_domains = {
       {
@@ -19,7 +20,7 @@ if platform.is_win then
          distribution = 'Debian',
          username = 'nann',
          default_cwd = '/home/nann',
-         default_prog = { 'bash', '-l' },
+         default_prog = { 'zsh', '-l' },
       },
    }
 end
