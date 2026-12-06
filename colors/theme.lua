@@ -27,7 +27,7 @@ local function load_state()
       return nil
    end
 
-   local kind = file:read('*l')
+   local kind = file:read('l')
    file:close()
 
    if not kind or kind == '' then
@@ -85,17 +85,8 @@ local function resolve_scheme()
    return scheme_light
 end
 
----Build a copy of a built-in scheme extended with the profile's tab bar
----colors (strip background + the `+` new-tab button). Defining a scheme
----with the same name takes precedence over the built-in one.
----ref: https://wezterm.org/config/appearance.html#defining-a-color-scheme-in-your-weztermlua
----
----INFO:
----  Non-fatal: when the scheme name is missing from the registry, this logs
----  the closest candidates and returns `nil` — the tab bar then falls back
----  to WezTerm's default colors instead of breaking the whole config.
 ---@type table<string, table> all built-in color schemes, name keyed
-local builtin_schemes = wezterm.get_builtin_color_schemes()
+local builtin_schemes = wezterm.color.get_builtin_schemes()
 
 ---@param scheme_name string
 ---@param profile Theme.Profile

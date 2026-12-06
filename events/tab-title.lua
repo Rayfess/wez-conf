@@ -1,7 +1,3 @@
-------------------------------------------------------------------------------------------
--- Inspired by https://github.com/wez/wezterm/discussions/628#discussioncomment-1874614 --
-------------------------------------------------------------------------------------------
-
 local wezterm = require('wezterm')
 local Cells = require('utils.cells')
 local OptsValidator = require('utils.opts-validator')
@@ -54,7 +50,6 @@ local EVENT_OPTS = OptsValidator:new({
 
 local M = {}
 
----Commit date part of release tag `20250209-182623-44866cc1`
 local PROGRESS_MIN_VERSION = 20250209
 local PROGRESS_STALE_AFTER = 30 -- seconds
 
@@ -179,7 +174,6 @@ local function clean_process_name(proc)
    return a:gsub('%.exe$', '')
 end
 
----@generic T
 ---@param pane_title string
 ---@param process_name string
 ---@return string, PrefixIcon?

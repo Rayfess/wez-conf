@@ -2,8 +2,7 @@
 ---
 ---Each profile styles the components that do not read their colors from the
 ---active `color_scheme` itself: the tab pills, the status bars, the new-tab
----button labels, the command palette, the window titlebar and the backdrop
----solid layer.
+---button labels, the command palette and the window titlebar.
 ---
 ---INFO:
 ---  When `colors/theme.lua`'s `scheme_dark` / `scheme_light` are changed, add
@@ -12,17 +11,34 @@
 
 ---@alias Profile.Colors {bg?: string, fg?: string}
 
+---@class Theme.Profile.NewTab
+---@field label_text Profile.Colors
+---@field icon_default Profile.Colors
+---@field icon_wsl Profile.Colors
+---@field icon_ssh Profile.Colors
+---@field icon_unix Profile.Colors
+
+---@class Theme.Profile.TabBar
+---@field background string
+---@field new_tab { bg_color: string, fg_color: string, italic?: boolean }
+---@field new_tab_hover { bg_color: string, fg_color: string, italic?: boolean }
+
 ---@class Theme.Profile
 ---@field tab table<string, Profile.Colors> keys consumed by `events/tab-title.lua`
 ---@field left_status { default: Profile.Colors, scircle: Profile.Colors }
 ---@field right_status { date: Profile.Colors, battery: Profile.Colors, separator: Profile.Colors }
----@field new_tab { label_text: Profile.Colors, icon_default: Profile.Colors, icon_wsl: Profile.Colors, icon_ssh: Profile.Colors, icon_unix: Profile.Colors }
+---@field new_tab Theme.Profile.NewTab
 ---@field command_palette { fg: string, bg: string }
 ---@field window_frame { active_titlebar_bg: string }
 ---@field scheme_overrides? { bright_black?: string } optional ANSI overrides applied onto the registered scheme
+---@field tab_bar Theme.Profile.TabBar tab-bar strip colors, consumed by `colors/theme.lua`'s `themed_scheme()`
 
 -- stylua: ignore
----@type table<string, Theme.Profile>
+---@class Theme.Profiles
+---@field [string] Theme.Profile profiles keyed by color scheme name
+---@field get_profile fun(scheme: string?): Theme.Profile
+---@diagnostic disable: missing-fields
+---@type Theme.Profiles
 local profiles = {
    Custom = {
       tab = {

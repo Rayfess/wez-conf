@@ -265,6 +265,15 @@ local scheme_light = 'Modus-Operandi'
   - [**`wezterm-types`**](https://github.com/DrKJeff16/wezterm-types): **Highly** recommend setting this up for type completion and inline 
   documentation of every configuration option, events and actions method signatures, etc. Includes type definitions for some popular Wezterm plugins as well.
 
+  Setup:
+  1. Clone the definitions into this config directory:
+     ```
+     git clone --depth 1 https://github.com/DrKJeff16/wezterm-types.git wezterm-types
+     ```
+     The directory is git-ignored; it only feeds the language server and is never executed by WezTerm.
+  2. [.luarc.json](./.luarc.json) already points `workspace.library` at `./wezterm-types/lua`.
+  3. Restart the Lua language server (or reload your editor) and the `wezterm.*`, `Window`, `PaneInformation`, `Config`, ... types resolve.
+
 ---
 
 ### All Key Bindings

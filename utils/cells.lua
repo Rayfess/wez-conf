@@ -46,7 +46,9 @@ attr.underline = function(type)
    return { Attribute = { Underline = type } }
 end
 
----@alias Cells.SegmentColors {bg?: string|'UNSET', fg?: string|'UNSET'}
+---@class Cells.SegmentColors
+---@field bg? string|'UNSET'
+---@field fg? string|'UNSET'
 
 ---@class FormatCells.Segment
 ---@field items FormatItem[]

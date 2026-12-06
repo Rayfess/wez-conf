@@ -1,4 +1,5 @@
 local wezterm = require('wezterm')
+---@type SpawnCommand[]
 local launch_menu = require('config.launch').launch_menu
 local domains = require('config.domains')
 local Cells = require('utils.cells')
@@ -17,7 +18,7 @@ local cells = Cells:new()
    :add_segment('icon_unix', ' ' .. nf.dev_gnu .. ' ')
    :add_segment('label_text', '', nil, attr(attr.intensity('Bold')))
 
----@param colors Theme.Profile.new_tab
+---@param colors Theme.Profile.NewTab
 local function build_choices(colors)
    cells
       :update_segment_colors('icon_default', colors.icon_default)
